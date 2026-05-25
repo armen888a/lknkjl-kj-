@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Match-3 RPG — Neon Arena</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <header class="hud">
+      <div class="combatant hero">
+        <div class="combatant-head">
+          <span class="avatar">🧙</span>
+          <span class="name">HERO</span>
+          <span class="hp-text"><span id="heroHp">100</span>/<span id="heroMaxHp">100</span></span>
+        </div>
+        <div class="hp-bar"><div id="heroHpFill" class="hp-fill hero-fill"></div></div>
+        <div class="status">
+          <span class="shield-badge" id="shieldBadge">🛡 <span id="shieldVal">0</span></span>
+        </div>
+      </div>
+
+      <div class="center-info">
+        <div class="title">MATCH<span class="accent">·</span>3<span class="accent">·</span>RPG</div>
+        <div class="meta">
+          <span>WAVE <span id="waveVal">1</span>/5</span>
+          <span>SCORE <span id="scoreVal">0</span></span>
+        </div>
+      </div>
+
+      <div class="combatant enemy">
+        <div class="combatant-head">
+          <span class="hp-text"><span id="enemyHp">40</span>/<span id="enemyMaxHp">40</span></span>
+          <span class="name" id="enemyName">SLIME</span>
+          <span class="avatar" id="enemyAvatar">👹</span>
+        </div>
+        <div class="hp-bar"><div id="enemyHpFill" class="hp-fill enemy-fill"></div></div>
+        <div class="status">
+          <span class="attack-timer">⚔ <span id="enemyCd">5.0</span>s · <span id="enemyAtk">8</span> DMG</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="canvas-wrap">
+      <canvas id="board" width="560" height="560"></canvas>
+
+      <div id="floaters" class="floaters"></div>
+
+      <div id="menu" class="overlay">
+        <h1>MATCH<span class="accent">·</span>3<span class="accent">·</span>RPG</h1>
+        <p class="subtitle">neon arena · combo · 5 waves</p>
+        <div class="legend">
+          <div><span class="dot c-red"></span> attack</div>
+          <div><span class="dot c-green"></span> heal</div>
+          <div><span class="dot c-yellow"></span> shield</div>
+          <div><span class="dot c-blue"></span> mana</div>
+          <div><span class="dot c-purple"></span> score</div>
+        </div>
+        <div class="buttons">
+          <button data-action="start">START</button>
+        </div>
+        <div class="controls-info">
+          <div>Кликни по камню, затем по соседнему — поменять местами</div>
+          <div>4-в-ряд = бонус · 5-в-ряд = мощный бонус · матч ≥4 парирует атаку</div>
+        </div>
+      </div>
+
+      <div id="gameover" class="overlay hidden">
+        <h1>GAME OVER</h1>
+        <div id="goStats" class="stats"></div>
+        <div class="buttons">
+          <button data-action="restart">RETRY</button>
+          <button data-action="menu">MENU</button>
+        </div>
+      </div>
+
+      <div id="victory" class="overlay hidden">
+        <h1>VICTORY</h1>
+        <div id="winStats" class="stats"></div>
+        <div class="buttons">
+          <button data-action="restart">PLAY AGAIN</button>
+          <button data-action="menu">MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span>match-3 · neon arcade</span>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
